@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KPL Manager — 职业战队经理</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Team picker (first launch) -->
+  <div id="picker-screen" class="screen">
+    <div class="picker-inner">
+      <h1>KPL Manager</h1>
+      <p class="subtitle">选择你要执掌的俱乐部，开始你的转会窗口</p>
+      <div id="team-grid" class="team-grid"></div>
+    </div>
+  </div>
+
+  <!-- Main game -->
+  <div id="game-screen" class="screen hidden">
+    <header id="top-bar">
+      <div id="my-team-badge">
+        <span id="my-team-name">—</span>
+      </div>
+      <div id="stats">
+        <div class="stat"><span class="stat-label">预算</span><span id="stat-budget" class="stat-value">0万</span></div>
+        <div class="stat"><span class="stat-label">阵容评分</span><span id="stat-rating" class="stat-value">0</span></div>
+        <div class="stat"><span class="stat-label">在册人数</span><span id="stat-count" class="stat-value">0</span></div>
+      </div>
+      <div id="top-actions">
+        <button id="reset-btn" class="btn btn-ghost">重新开始</button>
+      </div>
+    </header>
+
+    <nav id="tabs">
+      <button class="tab-btn active" data-tab="squad">我的阵容</button>
+      <button class="tab-btn" data-tab="market">转会市场</button>
+      <button class="tab-btn" data-tab="clubs">全部俱乐部</button>
+    </nav>
+
+    <main id="content">
+      <section id="tab-squad" class="tab-panel"></section>
+      <section id="tab-market" class="tab-panel hidden"></section>
+      <section id="tab-clubs" class="tab-panel hidden"></section>
+    </main>
+
+    <p id="disclaimer">
+      球队与选手名单取材自2026年KPL夏季赛官方「大名单」公示图及公开报道；评分与身价为本游戏虚构的玩法数值，非官方数据，仅供娱乐。
+    </p>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden"></div>
+
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
